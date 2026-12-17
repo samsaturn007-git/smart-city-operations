@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
@@ -10,7 +11,8 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/smart-city';
-const JWT_SECRET = process.env.JWT_SECRET || '';
+// Set JWT_SECRET for consistent sessions across restarts and workers.
+const JWT_SECRET = process.env.JWT_SECRET || randomBytes(32).toString('hex');
 
 // Middleware
 app.use(cors());

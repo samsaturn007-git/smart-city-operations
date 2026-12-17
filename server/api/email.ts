@@ -1,4 +1,5 @@
 import express from 'express';
+import 'dotenv/config';
 import nodemailer from 'nodemailer';
 
 const router = express.Router();
@@ -9,8 +10,8 @@ const transporter = nodemailer.createTransport({
   port: 587,
   secure: false, // true for 465, false for other ports
   auth: {
-    user: 'sender@example.com',
-    pass: 'REDACTED'
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS
   }
 });
 
@@ -20,8 +21,11 @@ router.post('/send', async (req, res) => {
     const { to, subject, message } = req.body;
 
     // Send mail
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      throw new Error('SMTP credentials are missing');
+    }
     const info = await transporter.sendMail({
-      from: '"Smart City Traffic System" <sender@example.com>',
+      from: { name: "Smart City Traffic System", address: process.env.SMTP_USER },
       to: to,
       subject: subject,
       text: message,

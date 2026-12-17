@@ -78,7 +78,8 @@ export const fetchRealAQI = async (lat: number, lng: number): Promise<{
   category: string;
   pollutants: Record<string, number>;
 }> => {
-  const apiKey = 'REDACTED';
+  const apiKey = import.meta.env.VITE_GOOGLE_API_KEY;
+  if (!apiKey) throw new Error('Google Air Quality API key is missing');
   const url = `https://airquality.googleapis.com/v1/currentConditions:lookup?key=${apiKey}`;
 
   const response = await fetch(url, {
